@@ -42,7 +42,7 @@ struct EventStream: Codable, Equatable {
     }
 }
 
-/// Never throws: a malformed entry decodes with nil fields and is ignored, instead of failing the whole response.
+/// Extend EventStream so that a malformed entry decodes with nil fields and is ignored instead of throwing
 extension EventStream {
     init(from decoder: Decoder) throws {
         let container = try? decoder.container(keyedBy: CodingKeys.self)
