@@ -2,7 +2,7 @@
 
 This repository contains the OFREP *(openfeature remote evaluation protocol)* Swift OpenFeature provider for accessing your feature flags with the [OFREP protocol](https://github.com/open-feature/protocol/).
 
-In conjuction with the [OpenFeature SDK](https://openfeature.dev/docs/reference/concepts/provider) you will be able to evaluate your feature flags in your **iOS**/**tvOS**/**macOS**/**watchOS** applications (iOS 15+, tvOS 15+, macOS 12+, watchOS 8+; requires OpenFeature Swift SDK 0.7.x).
+In conjuction with the [OpenFeature SDK](https://openfeature.dev/docs/reference/concepts/provider) you will be able to evaluate your feature flags in your **iOS**/**tvOS**/**macOS**/**watchOS** applications (iOS 15+, tvOS 15+, macOS 12+, watchOS 9+; requires OpenFeature Swift SDK 0.7.x).
 
 ## Dependency Setup
 
