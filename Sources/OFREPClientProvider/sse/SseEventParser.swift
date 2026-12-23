@@ -41,40 +41,40 @@ public struct OfrepSseEvent: Equatable {
     /// `lastModified` may be a number or a string. Use it from a custom ``SseEventParser``
     /// once the OFREP payload has been unwrapped from a vendor envelope.
     public static func decode(json: Data) throws -> OfrepSseEvent {
-        let payload = try JSONDecoder().decode(Payload.self, from: json)
+        let payload = try JSONDecoder().decode(SsePayload.self, from: json)
         return OfrepSseEvent(type: payload.type, etag: payload.etag, lastModified: payload.lastModified?.value)
     }
+}
 
-    private struct Payload: Decodable {
-        let type: String
-        let etag: String?
-        let lastModified: StringOrNumber?
+private struct SsePayload: Decodable {
+    let type: String
+    let etag: String?
+    let lastModified: StringOrNumber?
 
-        init(from decoder: Decoder) throws {
-            let container = try decoder.container(keyedBy: CodingKeys.self)
-            type = try container.decode(String.self, forKey: .type)
-            etag = try? container.decodeIfPresent(String.self, forKey: .etag)
-            lastModified = try? container.decodeIfPresent(StringOrNumber.self, forKey: .lastModified)
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case type, etag, lastModified
-        }
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        type = try container.decode(String.self, forKey: .type)
+        etag = try? container.decodeIfPresent(String.self, forKey: .etag)
+        lastModified = try? container.decodeIfPresent(StringOrNumber.self, forKey: .lastModified)
     }
 
-    private struct StringOrNumber: Decodable {
-        let value: String
+    private enum CodingKeys: String, CodingKey {
+        case type, etag, lastModified
+    }
+}
 
-        init(from decoder: Decoder) throws {
-            let container = try decoder.singleValueContainer()
-            if let string = try? container.decode(String.self) {
-                value = string
-            } else if let integer = try? container.decode(Int64.self) {
-                value = String(integer)
-            } else {
-                let double = try container.decode(Double.self)
-                value = double.rounded() == double && abs(double) < 1e15 ? String(Int64(double)) : String(double)
-            }
+private struct StringOrNumber: Decodable {
+    let value: String
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.singleValueContainer()
+        if let string = try? container.decode(String.self) {
+            value = string
+        } else if let integer = try? container.decode(Int64.self) {
+            value = String(integer)
+        } else {
+            let double = try container.decode(Double.self)
+            value = double.rounded() == double && abs(double) < 1e15 ? String(Int64(double)) : String(double)
         }
     }
 }

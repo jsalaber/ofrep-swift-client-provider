@@ -10,10 +10,9 @@ class OfrepAPI {
         self.options = options
     }
 
-    // swiftlint:disable:next cyclomatic_complexity
     /// - Parameter sseMetadata: set only when an SSE `refetchEvaluation` event triggered this request;
     ///   sent as the `flagConfigEtag` / `flagConfigLastModified` query parameters.
-    func postBulkEvaluateFlags(context: EvaluationContext?,
+    func postBulkEvaluateFlags(context: EvaluationContext?, // swiftlint:disable:this cyclomatic_complexity
                                etag: String? = nil,
                                sseMetadata: SseRefetchMetadata? = nil)
     async throws -> (OfrepEvaluationResponse, HTTPURLResponse) {
